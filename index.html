@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NitroMods — Premium Mobile Game Mods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0f1420;
+      --surface-2: #161c2c;
+      --accent: #00e5ff;
+      --accent-2: #ff2d55;
+      --accent-3: #ffcc00;
+      --text: #f0f4ff;
+      --muted: #8b95b0;
+      --border: rgba(0, 229, 255, 0.18);
+      --glow: 0 0 24px rgba(0, 229, 255, 0.35);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Background effects */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 { top: -200px; left: -100px; background: #00e5ff; }
+    .glow-2 { bottom: -150px; right: -100px; background: #ff2d55; }
+    .glow-3 { top: 40%; left: 50%; transform: translateX(-50%); background: #7b2fff; opacity: 0.15; }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: rgba(7, 9, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent), #0077ff);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: var(--glow);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0099cc);
+      color: #001018;
+      box-shadow: var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 4.5rem 1.5rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Selection Panel */
+    .selection-panel {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .panel-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .panel-header span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+
+    /* Game Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .game-card {
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .game-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0, 229, 255, 0.15);
+    }
+
+    .game-card.selected {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+
+    .game-thumb {
+      height: 130px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 20, 32, 0.9), transparent 60%);
+    }
+
+    .thumb-racing { background: linear-gradient(135deg, #1a2a4a, #0d1b2a); }
+    .thumb-warfare { background: linear-gradient(135deg, #2a1a1a, #1a0d0d); }
+    .thumb-drift { background: linear-gradient(135deg, #1a3a2a, #0d1a15); }
+    .thumb-nfs { background: linear-gradient(135deg, #2a1a3a, #150d1a); }
+
+    .game-info {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+
+    .game-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-info .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-popular { background: rgba(255, 45, 85, 0.15); color: #ff6b8a; }
+    .tag-new { background: rgba(0, 229, 255, 0.15); color: var(--accent); }
+    .tag-hot { background: rgba(255, 204, 0, 0.15); color: var(--accent-3); }
+
+    /* Mod Options Section */
+    .mod-section {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+      display: none;
+    }
+
+    .mod-section.visible {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mod-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mod-header .selected-game {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .mod-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .mod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+
+    .mod-card:hover { border-color: rgba(0, 229, 255, 0.4); }
+
+    .mod-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mod-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .mod-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Status / Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--glow);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 360px;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.show { display: flex; }
+
+    @keyframes slideIn {
+      from { transform: translateX(40px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Features strip */
+    .features {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      header { padding: 1rem 1.25rem; }
+      nav { display: none; }
+      .hero { padding: 3rem 1.25rem 2rem; }
+      .panel-card { padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">⚡</div>
+      NitroMods
+    </a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#features">Features</a>
+      <a href="#">Tutorials</a>
+      <a href="#">Support</a>
+    </nav>
+    <a href="#games" class="btn btn-primary">Start Modding</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">✦ Showcase Only — Not a Real Service</div>
+    <h1>Unlock Unlimited Potential<br>for Your Favorite Mobile Games</h1>
+    <p>
+      Select any title below, choose your preferred mods, and experience enhanced gameplay.
+      Designed as a premium visual demonstration of a modern modding platform.
+    </p>
+    <a href="#games" class="btn btn-primary">Choose a Game to Mod</a>
+  </section>
+
+  <!-- Game Selection Panel -->
+  <section class="selection-panel" id="games">
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h2>Select a Game to Mod</h2>
+          <span>Pick any title from your library or popular collections</span>
+        </div>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search games..." oninput="filterGames()" />
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid">
+        <!-- Games injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Mod Options (appears after selection) -->
+  <section class="mod-section" id="modSection">
+    <div class="panel-card">
+      <div class="mod-header">
+        <span style="font-size:1.5rem">🎮</span>
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted)">Currently modding</div>
+          <div class="selected-game" id="selectedGameName">—</div>
+        </div>
+        <button class="btn btn-outline" style="margin-left:auto" onclick="clearSelection()">Change Game</button>
+      </div>
+
+      <div class="mod-options" id="modOptions">
+        <!-- Mod cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="feature">
+      <div class="feature-icon">🛡️</div>
+      <h3>Safe & Verified</h3>
+      <p>All demonstration packages are simulated and contain no actual code modifications.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>One-Tap Apply</h3>
+      <p>Select a mod and apply it instantly within this showcase environment.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔄</div>
+      <h3>Easy Revert</h3>
+      <p>Restore original settings with a single action for any selected title.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Mobile Optimized</h3>
+      <p>Interface designed for the same devices you play on — phones and tablets.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      <strong>NitroMods</strong> — A fictional showcase project created for demonstration purposes only.<br>
+      No real game files are modified. All interactions are simulated.<br>
+      © 2026 NitroMods Showcase
+    </p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">Mod applied successfully (demo)</span>
+  </div>
+
+  <script>
+    // Game data inspired by the screenshot + popular titles
+    const games = [
+      { id: 1, name: "CarX Drift Racing 3", icon: "🏎️", category: "drift", tag: "popular", tagClass: "tag-popular", color: "thumb-drift" },
+      { id: 2, name: "Race Max Pro", icon: "🏁", category: "racing", tag: "hot", tagClass: "tag-hot", color: "thumb-racing" },
+      { id: 3, name: "Drift Max Pro", icon: "🚗", category: "drift", tag: "popular", tagClass: "tag-popular", color: "thumb-drift" },
+      { id: 4, name: "Drift Max City", icon: "🌆", category: "drift", tag: "new", tagClass: "tag-new", color: "thumb-drift" },
+      { id: 5, name: "Drift Max World", icon: "🌍", category: "drift", tag: "hot", tagClass: "tag-hot", color: "thumb-drift" },
+      { id: 6, name: "Local Warfare", icon: "🎖️", category: "warfare", tag: "popular", tagClass: "tag-popular", color: "thumb-warfare" },
+      { id: 7, name: "Need for Speed", icon: "🚦", category: "racing", tag: "hot", tagClass: "tag-hot", color: "thumb-nfs" },
+      { id: 8, name: "Car Max Speed", icon: "💨", category: "racing", tag: "new", tagClass: "tag-new", color: "thumb-racing" },
+      { id: 9, name: "Asphalt 9: Legends", icon: "🏆", category: "racing", tag: "popular", tagClass: "tag-popular", color: "thumb-racing" },
+      { id: 10, name: "Real Racing 3", icon: "⏱️", category: "racing", tag: "new", tagClass: "tag-new", color: "thumb-racing" },
+      { id: 11, name: "Call of Duty Mobile", icon: "🔫", category: "warfare", tag: "hot", tagClass: "tag-hot", color: "thumb-warfare" },
+      { id: 12, name: "PUBG Mobile", icon: "🪂", category: "warfare", tag: "popular", tagClass: "tag-popular", color: "thumb-warfare" }
+    ];
+
+    const modTemplates = {
+      racing: [
+        { title: "Unlimited Nitro", desc: "Never run out of boost. Perfect for long drift sessions and time trials.", icon: "🚀" },
+        { title: "Unlock All Cars", desc: "Access every vehicle in the garage instantly, including premium models.", icon: "🔑" },
+        { title: "Max Performance Pack", desc: "Raise top speed, acceleration and handling to maximum values.", icon: "⚙️" },
+        { title: "Remove Ads & Limits", desc: "Clean experience with no interruptions or energy restrictions.", icon: "✨" }
+      ],
+      drift: [
+        { title: "Infinite Drift Score", desc: "Maintain long drifts without score decay for record runs.", icon: "🌀" },
+        { title: "Unlock All Cars", desc: "Every drift machine available from the start.", icon: "🔑" },
+        { title: "Perfect Grip Control", desc: "Fine-tune traction for maximum style points.", icon: "🎯" },
+        { title: "Remove Ads & Limits", desc: "Uninterrupted sessions with no energy or ad barriers.", icon: "✨" }
+      ],
+      warfare: [
+        { title: "Unlimited Ammo", desc: "Never reload or run dry during intense matches.", icon: "💥" },
+        { title: "Unlock All Weapons", desc: "Full arsenal available immediately, including exclusive skins.", icon: "🔫" },
+        { title: "Enhanced Aim Assist", desc: "Improved targeting precision for competitive play.", icon: "🎯" },
+        { title: "Remove Ads & Limits", desc: "Clean experience free from interruptions.", icon: "✨" }
+      ]
+    };
+
+    let selectedGame = null;
+
+    function renderGames(list = games) {
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = list.map(g => `
+        <div class="game-card ${selectedGame?.id === g.id ? 'selected' : ''}" onclick="selectGame(${g.id})">
+          <div class="game-thumb ${g.color}">
+            <span style="position:relative;z-index:1">${g.icon}</span>
+          </div>
+          <div class="game-info">
+            <h3>${g.name}</h3>
+            <div class="meta">
+              <span>${g.category.charAt(0).toUpperCase() + g.category.slice(1)}</span>
+              <span class="tag ${g.tagClass}">${g.tag.toUpperCase()}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGames() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = games.filter(g => g.name.toLowerCase().includes(q) || g.category.includes(q));
+      renderGames(filtered);
+    }
+
+    function selectGame(id) {
+      selectedGame = games.find(g => g.id === id);
+      if (!selectedGame) return;
+
+      document.getElementById('selectedGameName').textContent = selectedGame.name;
+      document.getElementById('modSection').classList.add('visible');
+
+      const mods = modTemplates[selectedGame.category] || modTemplates.racing;
+      const options = document.getElementById('modOptions');
+      options.innerHTML = mods.map((m, i) => `
+        <div class="mod-card">
+          <h4>${m.icon} ${m.title}</h4>
+          <p>${m.desc}</p>
+          <button class="btn btn-primary" onclick="applyMod('${m.title}')">Apply Mod</button>
+        </div>
+      `).join('');
+
+      // Scroll to mod section
+      document.getElementById('modSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderGames(); // re-render to show selected state
+    }
+
+    function clearSelection() {
+      selectedGame = null;
+      document.getElementById('modSection').classList.remove('visible');
+      renderGames();
+    }
+
+    function applyMod(modName) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = `"${modName}" applied to ${selectedGame.name} (demo only)`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // Initial render
+    renderGames();
+  </script>
+</body>
+</html>
